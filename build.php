@@ -6,7 +6,7 @@
  * imports it into MyBB (updating the existing theme in place) and
  * sets it as the default theme.
  *
- * Usage (inside the container): php /var/www/theme/build.php [--no-import]
+ * Usage (inside the container): [MYBB_ROOT=/path/to/mybb/] php build.php [--no-import]
  */
 
 if(PHP_SAPI !== 'cli')
@@ -17,7 +17,7 @@ if(PHP_SAPI !== 'cli')
 define('IN_MYBB', 1);
 define('IN_ADMINCP', 1);
 define('THEME_DIR', __DIR__);
-define('MYBB_ROOT', '/var/www/html/');
+define('MYBB_ROOT', getenv('MYBB_ROOT') ?: '/var/www/html/');
 
 require_once MYBB_ROOT.'inc/init.php';
 require_once MYBB_ROOT.'admin/inc/functions.php';
