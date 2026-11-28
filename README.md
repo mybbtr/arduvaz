@@ -1,82 +1,84 @@
 # Arduvaz
 
-MyBB 1.8 için sade, modern ve mobil uyumlu bir tema. Arduvaz taşının gri-mavi tonlarından adını alır: açık zemin, koyu arduvaz vurgular, Inter yazı tipi ve kart tabanlı bir düzen.
+**English** · [Türkçe](README_TR.md)
 
-Ön yüzün tamamını kapsar: ana sayfa, forum ve konu sayfaları, profil, üye listesi, kullanıcı ve moderatör panelleri, özel mesajlar, arama ve diğerleri.
+A clean, modern and mobile-friendly theme for MyBB 1.8. Arduvaz is Turkish for *slate*, and the theme takes its name from the stone's grey-blue tones: a light background, dark slate accents, the Inter typeface and a card-based layout.
 
-Yönetim paneli için aynı görünümdeki Admin CP stili ayrı bir depoda: [mybbtr/arduvaz-admin](https://github.com/mybbtr/arduvaz-admin).
+It covers the whole front end: the index, forum and thread pages, profiles, the member list, the user and moderator control panels, private messages, search and more.
 
-![Ana sayfa](screenshots/index.png)
+The matching Admin CP style lives in its own repository: [mybbtr/arduvaz-admin](https://github.com/mybbtr/arduvaz-admin).
 
-## Ekran görüntüleri
+![Index](screenshots/index.png)
+
+## Screenshots
 
 ### Forum
 
-| Forum | Konu |
+| Forum | Thread |
 |---|---|
-| ![Forum görünümü](screenshots/forumdisplay.png) | ![Konu görünümü](screenshots/showthread.png) |
+| ![Forum view](screenshots/forumdisplay.png) | ![Thread view](screenshots/showthread.png) |
 
-| Profil | Üye listesi |
+| Profile | Member list |
 |---|---|
-| ![Profil](screenshots/profile.png) | ![Üye listesi](screenshots/memberlist.png) |
+| ![Profile](screenshots/profile.png) | ![Member list](screenshots/memberlist.png) |
 
-| Kullanıcı paneli |
+| User CP |
 |---|
-| ![Kullanıcı paneli](screenshots/usercp.png) |
+| ![User CP](screenshots/usercp.png) |
 
-### Mobil
+### Mobile
 
-| Ana sayfa | Konu |
+| Index | Thread |
 |---|---|
-| <img src="screenshots/mobile-index.png" alt="Mobil ana sayfa" width="320"> | <img src="screenshots/mobile-showthread.png" alt="Mobil konu" width="320"> |
+| <img src="screenshots/mobile-index.png" alt="Mobile index" width="320"> | <img src="screenshots/mobile-showthread.png" alt="Mobile thread" width="320"> |
 
-## Özellikler
+## Features
 
-- Duyarlı (responsive) tasarım: masaüstü, tablet ve telefon
-- MyBB'nin çekirdek sınıf adları ve JavaScript'in kullandığı id/name değerleri korunur: hızlı yanıt, satır içi moderasyon ve diğer yerleşik özellikler çalışmaya devam eder
-- Dil paketlerine saygılı: metinler `{$lang->…}` değişkenlerinden gelir
-- Sayfaya özel stil dosyaları: her sayfa yalnızca ihtiyaç duyduğu CSS'i yükler
-- SVG simge seti (`images/icons.svg`), harici simge kütüphanesi yok
+- Responsive design: desktop, tablet and phone
+- Keeps MyBB's core class names and the ids/names its JavaScript relies on, so quick reply, inline moderation and the other built-in features keep working
+- Language friendly: texts come from `{$lang->…}` variables
+- Per-page stylesheets: each page loads only the CSS it needs
+- SVG icon set (`images/icons.svg`), no external icon library
 
-## Kurulum
+## Installation
 
-Gereksinim: MyBB 1.8 (1.8.41 ile test edildi).
+Requirement: MyBB 1.8 (tested on 1.8.41).
 
-### Forum teması
+### Forum theme
 
-1. `images/` klasörünün içeriğini forumunuzda `images/arduvaz/` klasörüne yükleyin.
-2. `jscripts/arduvaz.js` dosyasını forumunuzun `jscripts/` klasörüne yükleyin.
-3. Admin CP'de **Templates & Style → Themes → Import a Theme** sayfasından `dist/arduvaz-theme.xml` dosyasını içe aktarın.
-4. Temayı varsayılan yapın ya da kullanıcıların seçimine açın.
+1. Upload the contents of the `images/` folder to `images/arduvaz/` on your forum.
+2. Upload `jscripts/arduvaz.js` to your forum's `jscripts/` folder.
+3. In the Admin CP, import `dist/arduvaz-theme.xml` from **Templates & Style → Themes → Import a Theme**.
+4. Make the theme the default, or let your users choose it.
 
-### Admin CP stili
+### Admin CP style
 
-Admin CP stili ayrı bir depoda: [mybbtr/arduvaz-admin](https://github.com/mybbtr/arduvaz-admin).
+The Admin CP style lives in its own repository: [mybbtr/arduvaz-admin](https://github.com/mybbtr/arduvaz-admin).
 
-## Kaynaktan derleme
+## Building from source
 
-Tema kaynağı düz dosyalar halindedir:
+The theme source is kept as plain files:
 
 ```
-templates/   şablonlar (her şablon bir .html dosyası)
-css/         stil dosyaları
-theme.json   tema özellikleri ve stil dosyalarının bağlandığı sayfalar
-images/      simgeler ve görseller
+templates/   templates (one .html file per template)
+css/         stylesheets
+theme.json   theme properties and the pages each stylesheet is attached to
+images/      icons and images
 jscripts/    arduvaz.js
-dist/        içe aktarılmaya hazır tema XML'i
+dist/        theme XML, ready to import
 ```
 
-`build.php`, bu dosyalardan `dist/arduvaz-theme.xml` dosyasını üretir ve temayı çalışan bir MyBB kurulumuna içe aktarır. MyBB'nin kök dizininde çalıştırılmak üzere yazılmıştır (yol `MYBB_ROOT` sabitindedir):
+`build.php` generates `dist/arduvaz-theme.xml` from these files and imports the theme into a running MyBB installation. It is meant to be run from MyBB's root folder (the path is in the `MYBB_ROOT` constant):
 
 ```sh
-php build.php              # XML'i üret ve içe aktar
-php build.php --no-import  # yalnızca XML'i üret
+php build.php              # generate the XML and import it
+php build.php --no-import  # only generate the XML
 ```
 
-`deploy.sh`, geliştirme için kullanılan Docker ortamına özeldir: dosyaları yerel MyBB kopyasına aktarır ve `build.php`'yi `mybb` konteynerinde çalıştırır. Yerel kopya yolu `MYBB_SRC` değişkeniyle değiştirilebilir.
+`deploy.sh` is specific to the Docker setup used for development: it copies the files into the local MyBB checkout and runs `build.php` in the `mybb` container. The path of the local checkout can be changed with the `MYBB_SRC` variable.
 
-Geliştirme notları, statik bırakılan alanlar ve dil değişkeni henüz olmayan metinler [NOTES.md](NOTES.md) dosyasındadır.
+Development notes, areas left static and texts that have no language variable yet are in [NOTES.md](NOTES.md) (in Turkish).
 
-## Telif
+## Copyright
 
-© 2026 [MyBB.tr](https://mybb.tr). Altbilgideki tema bağlantısı görünür kalmalıdır.
+© 2026 [MyBB.tr](https://mybb.tr). The theme credit link in the footer must stay visible.
