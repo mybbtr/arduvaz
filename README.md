@@ -2,10 +2,9 @@
 
 MyBB 1.8 için sade, modern ve mobil uyumlu bir tema. Arduvaz taşının gri-mavi tonlarından adını alır: açık zemin, koyu arduvaz vurgular, Inter yazı tipi ve kart tabanlı bir düzen.
 
-Paket iki parçadan oluşur:
+Ön yüzün tamamını kapsar: ana sayfa, forum ve konu sayfaları, profil, üye listesi, kullanıcı ve moderatör panelleri, özel mesajlar, arama ve diğerleri.
 
-- **Forum teması** — ön yüzün tamamı (ana sayfa, forum ve konu sayfaları, profil, üye listesi, kullanıcı ve moderatör panelleri, özel mesajlar, arama ve diğerleri).
-- **Admin CP stili** — yönetim paneli için aynı görünüm. Yalnızca CSS ile yapılmıştır; MyBB çekirdeğine dokunmaz.
+Yönetim paneli için aynı görünümdeki Admin CP stili ayrı bir depoda: [mybbtr/arduvaz-admin](https://github.com/mybbtr/arduvaz-admin).
 
 ![Ana sayfa](screenshots/index.png)
 
@@ -31,20 +30,6 @@ Paket iki parçadan oluşur:
 |---|---|
 | <img src="screenshots/mobile-index.png" alt="Mobil ana sayfa" width="320"> | <img src="screenshots/mobile-showthread.png" alt="Mobil konu" width="320"> |
 
-### Admin CP
-
-| Ana sayfa | Ayarlar |
-|---|---|
-| ![Admin ana sayfa](screenshots/admin-dashboard.png) | ![Admin ayarlar](screenshots/admin-settings.png) |
-
-| Forum yönetimi | Giriş |
-|---|---|
-| ![Forum yönetimi](screenshots/admin-forums.png) | ![Admin giriş](screenshots/admin-login.png) |
-
-| Mobil |
-|---|
-| <img src="screenshots/admin-mobile.png" alt="Admin CP mobil" width="320"> |
-
 ## Özellikler
 
 - Duyarlı (responsive) tasarım: masaüstü, tablet ve telefon
@@ -52,7 +37,6 @@ Paket iki parçadan oluşur:
 - Dil paketlerine saygılı: metinler `{$lang->…}` değişkenlerinden gelir
 - Sayfaya özel stil dosyaları: her sayfa yalnızca ihtiyaç duyduğu CSS'i yükler
 - SVG simge seti (`images/icons.svg`), harici simge kütüphanesi yok
-- Admin CP: tablolar, formlar, sekmeler, açılır menüler, bildirimler, CodeMirror düzenleyici ve giriş ekranı
 
 ## Kurulum
 
@@ -67,11 +51,7 @@ Gereksinim: MyBB 1.8 (1.8.41 ile test edildi).
 
 ### Admin CP stili
 
-1. `admin/arduvaz/` klasörünü forumunuzda `admin/styles/arduvaz/` olarak yükleyin.
-2. Kendi paneliniz için: **Home → Preferences** sayfasındaki *Admin Control Panel Theme* alanından `arduvaz` seçin.
-3. Tüm yöneticiler ve giriş ekranı için: **Configuration → Settings → Control Panel Preferences (Global)** altındaki *Control Panel Style* ayarını `arduvaz` yapın. Giriş ekranı oturum açılmadan gösterildiği için bu genel ayarı kullanır.
-
-`admin/arduvaz/style.php` yalnızca mobil uyum için sayfalara `viewport` meta etiketini ekler; çıktıda başka hiçbir değişiklik yapmaz.
+Admin CP stili ayrı bir depoda: [mybbtr/arduvaz-admin](https://github.com/mybbtr/arduvaz-admin).
 
 ## Kaynaktan derleme
 
@@ -83,7 +63,6 @@ css/         stil dosyaları
 theme.json   tema özellikleri ve stil dosyalarının bağlandığı sayfalar
 images/      simgeler ve görseller
 jscripts/    arduvaz.js
-admin/       Admin CP stili
 dist/        içe aktarılmaya hazır tema XML'i
 ```
 
